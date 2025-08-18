@@ -1,164 +1,62 @@
-  function toggleAboutUs() {
-    document.getElementById("aboutUsDropdown").classList.toggle("hidden");
-  }
 
-  function toggleMissionSubItems() {
-    document.getElementById("missionSubItems").classList.toggle("hidden");
-  }
+const missionBtn = document.getElementById("missionButton");
+const missionDropdown = document.getElementById("missionDropdown");
 
-  // Optional: Close dropdowns on outside click
-  document.addEventListener('click', function (event) {
-    const aboutUs = document.getElementById("aboutUsDropdown");
-    const mission = document.getElementById("missionSubItems");
+missionBtn.addEventListener("click", function (e) {
+  e.preventDefault();
 
-    if (!event.target.closest("li.relative")) {
-      aboutUs?.classList.add("hidden");
-      mission?.classList.add("hidden");
-    }
-  });
+  // Toggle dropdown
+  missionDropdown.classList.toggle("hidden");
 
-
-   const slider = document.getElementById("slider");
-
-  // Duplicate ONLY the inner items
-  const items = Array.from(slider.children);
-  items.forEach(item => {
-    const clone = item.cloneNode(true);
-    slider.appendChild(clone);
-  });
-
-  let scrollAmount = 0;
-
-  function animateSlider() {
-    scrollAmount += 1; // Change speed if needed
-    if (scrollAmount >= slider.scrollWidth / 2) {
-      scrollAmount = 0;
-    }
-    slider.scrollLeft = scrollAmount;
-    requestAnimationFrame(animateSlider);
-  }
-
-  animateSlider();
-
-    function setupInfiniteRightSlider(sliderId, direction = 'right', speed = 0.5) {
-    const wrapper = document.getElementById(sliderId);
-    const track = wrapper.querySelector('.slider-track');
-
-    // Clone items to allow seamless loop
-    const items = Array.from(track.children);
-    items.forEach(item => {
-      const clone = item.cloneNode(true);
-      track.appendChild(clone);
-    });
-
-    let scrollPos = 0;
-
-    function animate() {
-      scrollPos += (direction === 'right' ? speed : -speed);
-
-      // Reset scroll when halfway through (seamless loop)
-      if (Math.abs(scrollPos) >= track.scrollWidth / 2) {
-        scrollPos = 0;
-      }
-
-      wrapper.scrollLeft = scrollPos;
-      requestAnimationFrame(animate);
-    }
-
-    animate();
-  }
-
-  // Initialize both sliders
-  setupInfiniteRightSlider('slider1', 'right', 0.4); // scroll left-to-right
-  
-
-   function setupInfiniteLeftSlider(sliderId, direction = 'left', speed = 0.5) {
-    const wrapper = document.getElementById(sliderId);
-    const track = wrapper.querySelector('.slider-track');
-
-    // Clone items to allow seamless loop
-    const items = Array.from(track.children);
-    items.forEach(item => {
-      const clone = item.cloneNode(true);
-      track.appendChild(clone);
-    });
-
-    let scrollPos = 0;
-
-    function animate() {
-      scrollPos += (direction === 'left' ? speed : -speed);
-
-      // Reset scroll when halfway through (seamless loop)
-      if (Math.abs(scrollPos) >= track.scrollWidth / 2) {
-        scrollPos = 0;
-      }
-
-      wrapper.scrollLeft = scrollPos;
-      requestAnimationFrame(animate);
-    }
-
-    animate();
-  }
-
-  // Initialize both sliders
-  setupInfiniteLeftSlider('slider2', 'left', 0.4); // scroll left-to-right
-  
-
-      const sliderImages = [
-  
-    "assests/heroone.png",
-    "assests/herotwo.png",
-     "assests/herothree.png",
-  ];
-
-  let currentIndex = 0;
-  const heroSlider = document.getElementById("heroSlider");
-  const dots = document.querySelectorAll("#heroDots .dot");
-
-  // Function to update background and active dot
-  function updateSlider(index) {
-    currentIndex = index;
-    heroSlider.style.backgroundImage = `url('${sliderImages[currentIndex]}')`;
-    updateDots();
-  }
-
-  // Function to highlight active dot
-  function updateDots() {
-    dots.forEach((dot, i) => {
-      dot.classList.remove("opacity-100");
-      dot.classList.add("opacity-50");
-      if (i === currentIndex) {
-        dot.classList.remove("opacity-50");
-        dot.classList.add("opacity-100");
-      }
-    });
-  }
-
-  // Auto-change every 5 seconds
-  setInterval(() => {
-    currentIndex = (currentIndex + 1) % sliderImages.length;
-    updateSlider(currentIndex);
-  }, 5000);
-
-  // Allow click on dots to switch slides
-  dots.forEach((dot, i) => {
-    dot.addEventListener("click", () => {
-      updateSlider(i);
-    });
-  });
-
-  // Init first image and dot
-  updateSlider(0);
-
-
-  document.getElementById("nextBtn").addEventListener("click", () => {
-  currentIndex = (currentIndex + 1) % sliderImages.length;
-  heroSlider.style.backgroundImage = `url('${sliderImages[currentIndex]}')`;
-  setActiveDot(currentIndex);
+  // Toggle active blue color
+  missionBtn.classList.toggle("text-blue-500");
+  missionBtn.classList.toggle("text-gray-800");
 });
 
-document.getElementById("prevBtn").addEventListener("click", () => {
-  currentIndex = (currentIndex - 1 + sliderImages.length) % sliderImages.length;
-  heroSlider.style.backgroundImage = `url('${sliderImages[currentIndex]}')`;
-  setActiveDot(currentIndex);
+
+
+document.addEventListener("click", function (event) {
+  const menu = document.getElementById("aboutUsMenu");
+  if (!menu.contains(event.target)) {
+    document.getElementById("aboutUsDropdown").style.display = "none";
+    document.getElementById("missionSubItems").style.display = "none";
+  }
+});
+
+
+
+
+// footer dropdown
+function toggleQuickLinkAboutUs(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    closeQuickLinkDropdowns();
+    document.getElementById("quickLinkAboutUsDropdown").classList.toggle("hidden");
+}
+
+function toggleQuickLinkJoinUs(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    closeQuickLinkDropdowns();
+    document.getElementById("quickLinkJoinUsDropdown").classList.toggle("hidden");
+}
+
+function toggleQuickLinkMissionSub(e, btn) {
+    e.preventDefault();
+    e.stopPropagation();
+    const sub = document.getElementById("quickLinkMissionSubItems");
+    const isOpen = !sub.classList.contains("hidden");
+    document.getElementById("quickLinkMissionSubItems").classList.add("hidden");
+    if (!isOpen) sub.classList.remove("hidden");
+}
+
+function closeQuickLinkDropdowns() {
+    document.getElementById("quickLinkAboutUsDropdown")?.classList.add("hidden");
+    document.getElementById("quickLinkMissionSubItems")?.classList.add("hidden");
+    document.getElementById("quickLinkJoinUsDropdown")?.classList.add("hidden");
+}
+
+// Close all dropdowns when clicking outside
+document.addEventListener("click", function () {
+    closeQuickLinkDropdowns();
 });
